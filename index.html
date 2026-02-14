@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Intervención con Menores · IVASPE BS62</title>
+    <style>
+        /* === RESET Y FUENTES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #e6f3f0;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 28px 22px;
+            border-top: 8px solid #1e7e6c;
+        }
+        /* === CABECERA === */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #0e4f43;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .badge {
+            background: linear-gradient(145deg, #1e7e6c, #135b4d);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 6px 0 #0a332b;
+        }
+        .progreso-card {
+            background: #dff0ec;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 25px 0 20px;
+            border: 1px solid #b0d4cc;
+        }
+        .progreso-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #0e4f43;
+            margin-bottom: 10px;
+        }
+        .barra-fondo {
+            background: #b0d4cc;
+            height: 16px;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .barra-llena {
+            background: #2b7a4b;
+            height: 16px;
+            width: 0%;
+            border-radius: 40px;
+            transition: width 0.35s;
+        }
+        /* === TARJETAS DE PREGUNTA === */
+        .question-box {
+            background: white;
+            border: 1.5px solid #b0d4cc;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 20px;
+            background: #e2f3ef;
+            padding: 12px 18px;
+            border-radius: 40px;
+        }
+        .q-num {
+            background: #1e7e6c;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #0e4f43;
+        }
+        .opciones {
+            margin-left: 12px;
+        }
+        .opcion {
+            display: flex;
+            align-items: baseline;
+            background: #f2faf8;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 22px;
+            border: 1.5px solid transparent;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .opcion:hover {
+            background: #cceae3;
+            border-color: #7bb8ac;
+        }
+        .opcion.selected {
+            background: #c2e3db;
+            border: 2.2px solid #1e7e6c;
+        }
+        .opcion input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.25);
+            accent-color: #1e7e6c;
+            flex-shrink: 0;
+        }
+        .option-text {
+            font-size: 1rem;
+            color: #1a4039;
+            line-height: 1.45;
+        }
+        /* === BOTONES GRANDES TÁCTILES === */
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 20px;
+        }
+        .btn {
+            border: none;
+            padding: 18px 25px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            flex: 1 1 200px;
+            cursor: pointer;
+        }
+        .btn-corregir {
+            background: #1f8a5c;
+            color: white;
+            box-shadow: 0 7px 0 #0f5132;
+        }
+        .btn-corregir:active { transform: translateY(4px); box-shadow: 0 3px 0 #0f5132; }
+        .btn-revisar {
+            background: #1e7e6c;
+            color: white;
+            box-shadow: 0 7px 0 #0e4f43;
+        }
+        .btn-revisar:active { transform: translateY(4px); box-shadow: 0 3px 0 #0e4f43; }
+        .btn-reiniciar {
+            background: #bc3b2b;
+            color: white;
+            box-shadow: 0 7px 0 #75281e;
+        }
+        .btn-reiniciar:active { transform: translateY(4px); box-shadow: 0 3px 0 #75281e; }
+
+        /* === PANEL DE RESULTADOS === */
+        .resultados {
+            background: #fefdf6;
+            border-left: 12px solid #1e7e6c;
+            border-radius: 28px;
+            padding: 28px 22px;
+            margin-top: 30px;
+            display: none;
+        }
+        .puntuacion {
+            background: #1e7e6c;
+            color: white;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-weight: 700;
+        }
+        .puntuacion span {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        .review-item {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            margin-top: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+        .review-correct { border-left-color: #2b7a4b; background: #ebfff1; }
+        .review-incorrect { border-left-color: #c23b2b; background: #ffeceb; }
+        .review-unanswered { border-left-color: #d18a2c; background: #fff5e2; }
+        .correct { color: #1f8a5c; font-weight: 700; }
+        .incorrect { color: #bc3b2b; font-weight: 700; }
+        .unanswered { color: #b36b1e; font-weight: 700; }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5e727c;
+            border-top: 1px solid #b0d4cc;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+        /* === MÓVIL EXTRA === */
+        @media (max-width: 550px) {
+            .container { padding: 20px 14px; }
+            .q-num { width: 40px; height: 40px; font-size: 1.25rem; }
+            .opcion { padding: 14px; }
+            .btn { font-size: 1rem; padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABECERA -->
+    <div style="text-align: center;">
+        <h1>👮 IVASPE 62</h1>
+        <div class="badge">INTERVENCIÓN CON MENORES · 64 PREGUNTAS</div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progreso-card">
+        <div class="progreso-header">
+            <span id="respondidas">0</span> / 64 contestadas
+            <span id="porcentaje">0%</span>
+        </div>
+        <div class="barra-fondo">
+            <div class="barra-llena" id="barraProgreso"></div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE PREGUNTAS (se genera con JS) -->
+    <div id="listaPreguntas"></div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="acciones">
+        <button class="btn btn-corregir" id="btnCorregir">✅ CORREGIR</button>
+        <button class="btn btn-revisar" id="btnRevisar">🔍 VER RESPUESTAS</button>
+        <button class="btn btn-reiniciar" id="btnReiniciar">🔄 REINICIAR</button>
+    </div>
+
+    <!-- PANEL DE RESULTADOS Y REVISIÓN -->
+    <div class="resultados" id="panelResultados">
+        <div class="puntuacion">
+            <span id="aciertosNum">0</span>
+            <span style="font-size:1.3rem;">/64</span>
+        </div>
+        <div id="revisionHTML"></div>
+    </div>
+
+    <footer>
+        <p>📘 Intervención Policial con Menores · 1er Parcial · Basado en negritas del documento oficial</p>
+    </footer>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    //  BASE DE DATOS: 64 PREGUNTAS DE MENORES (IPM)
+    //  RESPUESTA CORRECTA = LA QUE APARECE EN NEGRITA EN EL TEXTO
+    // -------------------------------------------------------------
+    const preguntas = [
+        {
+            id: "IPM1",
+            texto: "1. Quién es competente para el procedimiento de Habeas Corpus en relación a un menor:",
+            opciones: [
+                "A. Juez de Menores del lugar en que se encuentre el menor privado de libertad.",
+                "B. Juez de Instrucción del lugar en que se encuentre el menor privado de libertad.",
+                "C. Juez de lo Penal del lugar en que se encuentre el menor privado de libertad.",
+                "D. Fiscalía de Menores del lugar donde se encuentre el menor privado de libertad."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM2",
+            texto: "2. Ante casos de acoso escolar cuyos autores sean menores de 14 años:",
+            opciones: [
+                "A. No se puede actuar porque éstos están exentos de responsabilidad penal.",
+                "B. El fiscal una vez tenga conocimiento procederá a archivar las diligencias incoadas y cerrará el caso.",
+                "C. El fiscal remitirá testimonio a la dirección del centro docente donde se están produciendo los abusos para que se adopten las medidas procedentes.",
+                "D. Por tratarse de un delito grave el fiscal incoará expediente de reforma."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM3",
+            texto: "3. En el Bullying, se pueden dar los siguientes delitos:",
+            opciones: [
+                "A. Delito contra la integridad moral.",
+                "B. Delito de inducción al suicidio.",
+                "C. Delito de hostigamiento.",
+                "D. Todos los delitos del presente se pueden dar en el bullying."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM4",
+            texto: "4. Ustedes se encuentran de servicio y son requeridos por un ciudadano el cual dice haber sido víctima de la sustracción al descuido de su teléfono móvil, teniendo retenido al presunto autor, siendo un menor que dice tener once años. Actuación a seguir:",
+            opciones: [
+                "A. Identificación plena del menor por medio de documentos oficiales o testificales.",
+                "B. Localización de tutores legales, identificación de los mismos y entrega del menor, levantando la correspondiente acta de entrega.",
+                "C. Tramitación del correspondiente informe para remitirlo a fiscalía de menores.",
+                "D. Todas las opciones se han de llevar a cabo."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM5",
+            texto: "5. Según el art. 17 de la L.O 1/1996 sobre protección jurídica del menor, las actuaciones a practicar por las entidades de protección en supuestos de situación de riesgo serán:",
+            opciones: [
+                "A. Proactivas y directas.",
+                "B. De apoyo y corrección.",
+                "C. De apoyo y asistenciales.",
+                "D. De corrección y protección."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM6",
+            texto: "6. En el supuesto de la localización por parte de una dotación policial de un menor que pudiese encontrarse en situación de riesgo o desamparo, y no se localizase a los padres, tutores o guardadores del menor, se efectuará la entrega del mismo a:",
+            opciones: [
+                "A. Fiscalía de menores.",
+                "B. Juzgado de menores.",
+                "C. Servicios de protección de la comunidad autónoma.",
+                "D. Grupos especializados en menores."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM7",
+            texto: "7. Las consecuencias del acoso escolar para los testigos son:",
+            opciones: [
+                "A. Aprendizaje de la violencia como medio para la consecución de sus fines.",
+                "B. Carencia de sensibilidad ante los padecimientos de la víctima, modelos de conducta inadecuados.",
+                "C. Reforzamiento del estatus dentro del grupo como consecuencia del miedo generado por el agresor.",
+                "D. Percepción de la propia imagen negativa al asimilar modelos de conducta inadecuados."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM8",
+            texto: "8. Están de servicio y son comisionados por su sala de operaciones para que acudan a un domicilio, donde al parecer, unos padres se niegan a que su hijo de 13 años acuda al colegio y tenga una vida social acorde a su edad, estarían ante un tipo de:",
+            opciones: [
+                "A. Maltrato activo, mediante un abuso físico.",
+                "B. Maltrato pasivo, mediante una negligencia emocional.",
+                "C. Maltrato pasivo, mediante una negligencia física.",
+                "D. Otros tipos de maltrato."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM9",
+            texto: "9. ¿Quiénes están capacitados para solicitar el reconocimiento médico de un menor detenido?",
+            opciones: [
+                "A. El propio menor y/o sus tutores legales.",
+                "B. El abogado, el menor y/o sus tutores legales.",
+                "C. El juez de instrucción.",
+                "D. El abogado."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM10",
+            texto: "10. Cuando en el marco de las modalidades de pornografía infantil y corrupción de menores, nos referimos a aquellas situaciones en las que aparecen mayores de edad en comportamientos sexuales explícitos aparentando ser menores, nos estamos refiriendo a:",
+            opciones: [
+                "A. Exhibicionismo indirecto.",
+                "B. Pornografía gráfica.",
+                "C. Pornografía técnica.",
+                "D. Todas son incorrectas."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM11",
+            texto: "11. La Ley Orgánica 5/2000 Reguladora de la Responsabilidad Penal del Menor, presenta:",
+            opciones: [
+                "A. Un carácter de protección.",
+                "B. Un carácter de reinserción y reeducación.",
+                "C. Un carácter de intervención sancionadora-educativa.",
+                "D. Todas están englobadas en la mencionada ley orgánica."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM12",
+            texto: "12. El protocolo de actuación con menores extranjeros no acompañados establece que ante la localización de un mena, sin que se haya establecido su mayoría de edad se puede proceder a la incoación de un expediente sancionador por infracción a la ley de extranjería.",
+            opciones: [
+                "a) Siempre",
+                "b) No se puede",
+                "c) A veces",
+                "d) Todas son falsas"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM13",
+            texto: "13. El cómputo de edad de los menores a efectos penales:",
+            opciones: [
+                "A. Para el cómputo de edad penal habrá que estar momento a momento atendiendo a la hora del alumbramiento.",
+                "B. Para el cómputo de edad penal se tiene en cuenta el día y año de nacimiento.",
+                "C. Para el cómputo de edad penal se toma como referencia un día después de cumplir los años.",
+                "D. Para el cómputo de edad penal se tiene en cuenta el mes y año de nacimiento."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM14",
+            texto: "14. Los delitos graves con pena inferior a diez años, cometidos por menores:",
+            opciones: [
+                "A. Prescriben a los diez años.",
+                "B. Prescriben a los cinco años.",
+                "C. Prescriben a los tres años.",
+                "D. Prescriben al año."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM15",
+            texto: "15. Los delincuentes juveniles se caracterizan por:",
+            opciones: [
+                "A. Sentimiento de superioridad y de ser intocables",
+                "B. Buscan satisfacer sus necesidades afectivas y de autoprotección, creando pandillas y bandas juveniles para sentirse seguros",
+                "C. Utilizan una violencia desproporcionada",
+                "D. Todas son ciertas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM16",
+            texto: "16. En todos los casos de desprotección infantil se conveniente notificar la situación detectada al equipo municipal de servicios sociales:",
+            opciones: [
+                "A. Solo si existe un riesgo evidente de desprotección para el menor.",
+                "B. Siempre que exista denuncia ante los cuerpos y fuerzas de seguridad o Fiscalía.",
+                "C. Siempre, aunque se trate de meras sospechas.",
+                "D. Hay que informar únicamente a fiscalía para que ellos lo comuniquen al Juzgado de menores."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM17",
+            texto: "17. ¿En qué casos se puede proceder a la toma de declaración de un menor detenido, sin la presencia de sus tutores legales?",
+            opciones: [
+                "A. En ningún caso.",
+                "B. En el caso de menores emancipados.",
+                "C. En el caso de no localización de los tutores legales y previa autorización de Fiscalía de menores.",
+                "D. La primera opción es incorrecta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM18",
+            texto: "18. Según el art. 17.3 de la L.O. 5/2000 de Responsabilidad Penal del Menor, cuando el menor infractor se encuentre detenido tendrá derecho a la entrevista reservada con su letrado:",
+            opciones: [
+                "A. Con anterioridad a la toma de declaración.",
+                "B. Únicamente con anterioridad a la toma de declaración.",
+                "C. Posteriormente a la toma de declaración.",
+                "D. Las respuestas a y c son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM19",
+            texto: "19. Cuando en el desarrollo de una actuación policial con un menor se determine la necesidad de ingresarlo provisionalmente en un centro de acogida de menores será necesaria la autorización de:",
+            opciones: [
+                "A. Fiscalía de menores",
+                "B. Juez de menores",
+                "C. No es necesaria la autorización del juez o fiscal",
+                "D. Las respuestas a y b son correctas"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM20",
+            texto: "20. La declaración legal de desamparo corresponde a:",
+            opciones: [
+                "A. Al juez de menores.",
+                "B. Al ministerio fiscal.",
+                "C. A la Conselleria de Bienestar social.",
+                "D. No cabe declaración de desamparo."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM21",
+            texto: "21. El ejercicio de la acción civil:",
+            opciones: [
+                "A. Debe hacerse en un procedimiento distinto.",
+                "B. Se ejerce conjuntamente con la acción penal por el fiscal salvo la existencia de acusación particular.",
+                "C. No cabe el ejercicio de acciones civiles en el procedimiento de menores.",
+                "D. Solo cabe ejercitarla contra los padres del menor."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM22",
+            texto: "22. Los atestados en los que se encuentren implicados menores de edad, se remitirán a:",
+            opciones: [
+                "A. Juzgado de menores.",
+                "B. Juzgado de instrucción de guardia.",
+                "C. Fiscalía sección de menores.",
+                "D. Original al juez y copia a fiscalía de menores."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM23",
+            texto: "23. La LORPM establece la posibilidad de adoptar medidas cautelares contra los menores:",
+            opciones: [
+                "A. Sólo cabe imponer medidas en medio abierto.",
+                "B. No se puede internar a un menor hasta que recaiga sentencia firme impuesta por el juez de menores",
+                "C. El menor puede ser internado cautelarmente por el juez de menores por un plazo no superior a seis meses prorrogable por tres meses a instancia del fiscal.",
+                "D. No cabe adoptar medidas cautelares."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM24",
+            texto: "24. En los supuestos de delito de violencia de género cometidos por menores, ¿qué medida de protección cautelar para la víctima hay que ofrecer?",
+            opciones: [
+                "A. La orden de protección regulada en la LECrim.",
+                "B. El alejamiento cautelar conforme el art 28 LORPM.",
+                "C. Permanencia en su domicilio.",
+                "D. No cabe adoptar medidas cautelares en el procedimiento de menores."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM25",
+            texto: "25. ¿Con respecto a la reseña del detenido menor de edad, si este se negara a dicha diligencia policial cuál sería el proceder?",
+            opciones: [
+                "A. Para dicha diligencia policial requiere de autorización judicial.",
+                "B. Se solicitaría autorización al ministerio fiscal.",
+                "C. Se procedería a obtener la reseña de forma coactiva si fuese preciso.",
+                "D. Pasaría a disposición judicial sin la obtención de la reseña."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM26",
+            texto: "26. Se comete un robo con violencia e intimidación por un varón de 18 años y otro de 16 años, el atestado será remitido a:",
+            opciones: [
+                "A. Juzgado de Instrucción de guardia en el plazo de 72 horas máximo para ambos.",
+                "B. Fiscalía de Menores en el plazo de 24 horas para ambos.",
+                "C. Juzgado de Instrucción de guardia en el plazo de 72 horas máximo lo relativo al mayor, y en el plazo máximo de 24 horas a Fiscalía de Menores lo relativo al menor.",
+                "D. Juzgado de Menores directamente."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM27",
+            texto: "27. En infracciones penales cometidas por menores de 14 años:",
+            opciones: [
+                "A. Aplicar medidas de protección de menores.",
+                "B. Poner en conocimiento del ministerio fiscal.",
+                "C. Entrega del menor a sus padres.",
+                "D. Todas son ciertas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM28",
+            texto: "28. La reseña de menores infractores mayores de 14 años:",
+            opciones: [
+                "A. Los menores no pueden ser reseñados excepto si son autores de delitos cometidos con violencia o intimidación y delitos graves.",
+                "B. Pueden ser reseñados y fotografiados por los grupos especializados en menores",
+                "C. Solo podrán ser reseñados por policía científica.",
+                "D. Se toma de forma ordinaria con menores infractores de 14 a 18 años cuando exista autorización de fiscalía de menores."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM29",
+            texto: "29. Para que un supuesto de violencia escolar se califique como Bullying:",
+            opciones: [
+                "A. Debe existir intimidación a varios alumnos por parte de un abusón.",
+                "B. Debe existir un equilibrio e igualdad de poder entre la parte activa y la parte pasiva.",
+                "C. Es suficiente con un solo episodio si el abuso es grave.",
+                "D. La intimidación se puede ejercer en solitario o en grupo pero a un sujeto concreto."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM30",
+            texto: "30. Las consecuencias de acoso escolar para el agresor son:",
+            opciones: [
+                "A. Fracaso escolar, baja autoestima y cuadros depresivos.",
+                "B. Aprendizaje de la violencia como medio para la consecución de sus fines.",
+                "C. Carencia de sensibilidad ante los padecimientos de la víctima y modelos de conducta inadecuados.",
+                "D. Alto nivel de ansiedad, baja expectativa de éxito y pesimismo"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM31",
+            texto: "31. ¿Podrá el ministerio fiscal desistir de la incoación de un expediente por infracción penal de un menor?",
+            opciones: [
+                "A. Nunca el ministerio fiscal puede desistir cuando se haya cometido un delito.",
+                "B. El desistimiento sólo corresponde al juez de menores, siempre que el hecho no se haya cometido con violencia o intimidación y que el menor se haya conciliado con la víctima o haya reparado el daño causado.",
+                "C. Si puede desistir siempre que el hecho no se haya cometido con violencia o intimidación y el menor se haya conciliado con la víctima o haya asumido el compromiso de reparar el daño causado y que se trate de un delito menos grave.",
+                "D. Si puede desistir, siempre que el hecho no se haya cometido con violencia o intimidación y el menor se haya conciliado con la víctima o haya asumido el compromiso de reparar el daño causado."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM32",
+            texto: "32. Los delincuentes juveniles se caracterizan por:",
+            opciones: [
+                "a) Sentimiento de superioridad y de ser intocables",
+                "b) Buscan satisfacer sus necesidades afectivas y de autoprotección, creando pandillas y bandas juveniles para sentirse seguros",
+                "c) Utilizan una violencia desproporcionada",
+                "d) Todas son ciertas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM33",
+            texto: "33. Una vez solicitado el procedimiento de Habeas Corpus por un menor detenido por quienes ejercen la patria potestad, tutela o guarda, se le notificará:",
+            opciones: [
+                "A. Al juez de menores que dará curso al procedimiento resolviendo lo procedente.",
+                "B. Al fiscal de menores que dará curso al procedimiento resolviendo lo procedente.",
+                "C. A la sección de menores de la fiscalía que dará curso directamente, a través del juez de instrucción competente.",
+                "D. A la sección de menores de la fiscalía que dará curso directamente, a través del juez de menores competente."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM34",
+            texto: "34. Factores que determinan el maltrato infantil:",
+            opciones: [
+                "A. Individuales de riesgo, familiares de riesgo y socioculturales de riesgo.",
+                "B. Individuales de riesgo, familiares de riesgo y lesiones de riesgo.",
+                "C. Individuales, institucionales y familiares.",
+                "D. Individuales de riesgo, colectivos de riesgo, familiares de riesgo."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM35",
+            texto: "35. En España, los ñetas se componen de:",
+            opciones: [
+                "a) Bolivianos, chilenos y ecuatorianos.",
+                "b) Ecuatorianos, bolivianos y peruanos.",
+                "c) Ecuatorianos, bolivianos y dominicanos.",
+                "d) Dominicanos, peruanos y ecuatorianos"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM36",
+            texto: "36. La LORPM recoge en cuanto a la detención de un menor por parte de las FFCCSS, que a la hora de la toma de su declaración deben estar presentes:",
+            opciones: [
+                "A. Su letrado, ya sea particular o de oficio.",
+                "B. Sus representantes legales.",
+                "C. El ministerio fiscal.",
+                "D. Las respuestas a y b son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM37",
+            texto: "37. La denuncia de los menores ante las autoridades requiere para su validez:",
+            opciones: [
+                "A. Que el menor esté representado por sus padres.",
+                "B. Puede denunciar sin asistencia de los padres y obteniendo la tutela judicial efectiva.",
+                "C. Requiere el consentimiento de sus padres.",
+                "D. No pueden denunciar."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM38",
+            texto: "38. El internamiento en centro de un menor en situación de riesgo:",
+            opciones: [
+                "A. Corresponde al juez de instrucción.",
+                "B. Puede realizarlo la policía directamente sin ninguna habilitación judicial.",
+                "C. Corresponde al fiscal como garante de los derechos de los menores.",
+                "D. Corresponde al juez de menores."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM39",
+            texto: "39. La competencia de un juez de menores:",
+            opciones: [
+                "A. Hay un juez de menores en cada población donde hay un juez de Instrucción.",
+                "B. Radican en las capitales de provincia y extiende su jurisdicción a toda ella.",
+                "C. Su competencia se extiende a toda la comunidad autónoma.",
+                "D. Pueden actuar con independencia del territorio."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM40",
+            texto: "40. Para acordar una medida limitativa de derechos fundamentales en la jurisdicción de menores:",
+            opciones: [
+                "A. La puede acordar el fiscal como instructor a instancias de la policía.",
+                "B. La puede acordar el fiscal sin solicitud de los cuerpos policiales.",
+                "C. Solo se puede acordar por el juez de instrucción si hay adultos.",
+                "D. La competencia es del juez de menores a instancias del fiscal."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM41",
+            texto: "41. Cuando el fiscal termina el expediente y lo eleva al juez de menores:",
+            opciones: [
+                "A. Debe acompañar necesariamente un escrito de conclusión.",
+                "B. El fiscal necesariamente debe formular escrito de alegaciones o instar el sobreseimiento.",
+                "C. La conclusión del expediente supone que hay siempre un responsable.",
+                "D. No es necesario elevar el expediente al juez de menores cuando no existe acusación."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM42",
+            texto: "42. El plazo de detención para menores que han sido detenidos junto con mayores de edad es:",
+            opciones: [
+                "A. 72 horas en ambos casos.",
+                "B. 24 horas para los menores y 72 horas para los mayores.",
+                "C. 24 horas en ambos casos.",
+                "D. El tiempo mínimo imprescindible y como máximo 24 horas."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM43",
+            texto: "43. ¿Se considera regular a todos los efectos la residencia de los menores extranjeros que sean tutelados en España por una administración pública?",
+            opciones: [
+                "A. Sí.",
+                "B. No.",
+                "C. Solo si han podido ser documentados.",
+                "D. Sí siempre que estén en proceso de adopción."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM44",
+            texto: "44. La diligencia de reconocimiento fotográfico del menor para fines de investigación criminal:",
+            opciones: [
+                "A. Precisa de autorización del fiscal o juez de menores",
+                "B. Precisa de autorización del fiscal",
+                "C. No es necesaria autorización ni del fiscal ni del juez de menores",
+                "D. No precisa autorización del fiscal ni del juez de menores siempre que el menor consienta."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM45",
+            texto: "45. Cuando hablamos de las necesidades de los menores nos estamos refiriendo a aquellas de tipo:",
+            opciones: [
+                "A. Cognitivas, físico biológicas y perceptivas",
+                "B. Socio emocionales, cognitivas y físico biológicas",
+                "C. Físico biológicas, experimentales y cognitivas",
+                "D. Únicamente a las físicas y psíquicas"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM46",
+            texto: "46. Con respecto a los MENAS, en el caso de existir dudas sobre su edad, quien determina que se realicen las pruebas necesarias para la determinación de la misma:",
+            opciones: [
+                "A. Grupo de extranjería y fronteras",
+                "B. Juez de menores",
+                "C. Grupo de menores",
+                "D. Fiscalía de menores"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "IPM47",
+            texto: "47. De las siguientes características, una de ellas no se da en el pandillero:",
+            opciones: [
+                "A. Violencia desproporcionada.",
+                "B. Individualismo.",
+                "C. Vida urbana.",
+                "D. Sentimiento de superioridad."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM48",
+            texto: "48. Los ñetas surgen en:",
+            opciones: [
+                "a) Ecuador.",
+                "b) Puerto Rico.",
+                "c) Bolivia.",
+                "d) República Dominicana."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM49",
+            texto: "49. Cuando nos referimos a los abusos sexuales de los que son víctimas los menores, nos estamos refiriendo al tipo de maltrato infantil:",
+            opciones: [
+                "A. Malos tratos activos",
+                "B. Malos tratos dirigidos",
+                "C. Malos tratos pasivos",
+                "D. Malos tratos emocionales"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM50",
+            texto: "50. Los trinitarios son una escisión de:",
+            opciones: [
+                "a) Los ñetas.",
+                "b) Maras salvadoreñas.",
+                "c) Dominican don't play.",
+                "d) Latin King"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM51",
+            texto: "51. Cuando nos referimos a la detección de un posible maltrato infantil mediante la observación por parte del funcionario policial estaríamos hablando de una detección de forma:",
+            opciones: [
+                "A. Detección indirecta",
+                "B. Detección observable",
+                "C. Detección directa",
+                "D. Detección perceptiva"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM52",
+            texto: "52. ¿Quién estaría legitimado para actuar de oficio o a instancia de parte en la protección de los derechos del menor al honor, intimidad y propia imagen, cuando la intromisión se ejerciese a través de un medio de comunicación, aunque el menor estuviese representado por sus progenitores e incluso cuando conste el consentimiento del propio menor?",
+            opciones: [
+                "A. Defensor del pueblo",
+                "B. Juez de menores",
+                "C. Fiscal de menores",
+                "D. Abogacía del estado"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM53",
+            texto: "53. Corresponde al fiscal conforme la LORPM:",
+            opciones: [
+                "A. La instrucción y enjuiciamiento de las causas penales por delitos cometidos por menores.",
+                "B. La instrucción de las causas penales por delitos cometidos por menores.",
+                "C. La instrucción cuando se vean afectados los derechos fundamentales de los menores.",
+                "D. La defensa de los derechos de los menores."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM54",
+            texto: "54. ¿Está regulada en la ley la posibilidad de archivo de la denuncia sin actuación judicial?",
+            opciones: [
+                "a) No, todas las causas deben ser notificadas al juez.",
+                "b) Sí, el art 18 regula el desistimiento del fiscal de la incoación del expediente",
+                "c) Debe participar la víctima o perjudicado conforme el art 24 de la Constitución que regula la tutela judicial efectiva.",
+                "d) Se aplica la lecrim."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM55",
+            texto: "55. Organismos asistenciales del menor en el área de protección:",
+            opciones: [
+                "A. Consellería de bienestar social.",
+                "B. Servicios sociales y ministerio fiscal.",
+                "C. Consellería de bienestar social, servicios sociales y centros de protección de menores.",
+                "D. Ministerio de Justicia."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM56",
+            texto: "56. La edad para que un menor sea declarado penalmente responsable conforme a la LORPM:",
+            opciones: [
+                "A. Mayor de 14 años y menor de 18.",
+                "B. Mayor de 12 años y menor de 16.",
+                "C. Menor de 18 años.",
+                "D. Mayor de 10 años."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM57",
+            texto: "57. Las soluciones extrajudiciales reguladas en la ley del menor como el art 19 suponen:",
+            opciones: [
+                "A. Que el menor asume su responsabilidad, con la víctima, puede realizar actividad reparadora y termina el proceso por auto del juez de menores.",
+                "B. Es una cuestión ajena al juez que no tiene intervención ni se le comunica el resultado.",
+                "C. El fiscal archiva el expediente que se queda en fiscalía.",
+                "D. Basta con el sentimiento de los padres a la conducta de su hijo."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM58",
+            texto: "58. El delito de acoso escolar:",
+            opciones: [
+                "A. No hay tipificación expresa en el código penal y se sanciona a través del art 173.1 del C.P.",
+                "B. Solo se puede perseguir a instancias del centro escolar.",
+                "C. Requiere para su persecución la denuncia de los padres como requisito de perseguibilidad.",
+                "D. Se trata de un hecho de ámbito educativo que no debe entrar la policía."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM59",
+            texto: "59. Las sentencias dictadas por el juez de menores son:",
+            opciones: [
+                "A. Irrecurribles atendiendo al interés del menor",
+                "B. Recurribles ante la sala de menores del tribunal superior de justicia",
+                "C. Recurribles en apelación ante la audiencia provincial",
+                "D. Recurribles en reforma ante la audiencia"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM60",
+            texto: "60. Cuando se localiza e identifica a un menor extranjero:",
+            opciones: [
+                "A. La ley regulará como principio del menor la reagrupación familiar en su país de origen.",
+                "B. Iniciar el procedimiento de expulsión comunicando los hechos a la brigada de extranjeros.",
+                "C. Debe traerse a su familia para residir con el menor legalmente.",
+                "D. Comunicando al juez de menores para garantizar sus derechos."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "IPM61",
+            texto: "61. En el supuesto de intervención corporal con un menor a efectos de su cacheo:",
+            opciones: [
+                "A. Es necesario solicitar autorización judicial.",
+                "B. El reglamento de la ley orgánica de responsabilidad penal del menor impide cachear al menor.",
+                "C. El cacheo está permitido legalmente siempre que sea proporcional y necesario con el menor detenido y los funcionarios actuantes.",
+                "D. Deben estar acompañados para que sea legal."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "IPM62",
+            texto: "62. Realización de un reconocimiento en rueda en el proceso de menores:",
+            opciones: [
+                "A. No cabe su realización como medida de investigación policial.",
+                "B. Está legalmente permitido siempre que cuente con la autorización del ministerio fiscal o del juez de menores conforme a sus competencias.",
+                "C. No existe ninguna diferencia con relación al procedimiento de adultos.",
+                "D. Solo lo puede realizar el fiscal de menores en sus dependencias."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM63",
+            texto: "63. Menor de edad que se persona en la comisaría de policía local para denunciar maltrato de su pareja menor de edad 16 años:",
+            opciones: [
+                "A. La policía local no es competente para recoger la denuncia.",
+                "B. La menor puede denunciar por sí misma sin necesidad de representación de sus padres.",
+                "C. Requiere ser asistida por sus padres.",
+                "D. Al ser menores no cabe iniciar diligencias por violencia de género."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "IPM64",
+            texto: "64. Cuando un menor se fuga de su domicilio:",
+            opciones: [
+                "a) Comete un delito leve que debe ser perseguido.",
+                "b) La competencia policial es de protección respecto al menor",
+                "c) Es una cuestión ajena a la policía.",
+                "d) Deben actuar los organismos asistenciales en la localización del menor y no la policía al no existir delito"
+            ],
+            correcta: "b"
+        }
+    ];
+
+    // -------------------------------
+    //  LÓGICA DE LA APLICACIÓN
+    // -------------------------------
+    const totalPreg = preguntas.length;
+    let respuestasUsuario = {};
+
+    // Inicializa respuestas a null
+    function inicializarRespuestas() {
+        preguntas.forEach(p => respuestasUsuario[p.id] = null);
+    }
+    inicializarRespuestas();
+
+    // Renderiza todas las preguntas en el DOM
+    function renderPreguntas() {
+        const contenedor = document.getElementById('listaPreguntas');
+        contenedor.innerHTML = '';
+
+        preguntas.forEach((p, idx) => {
+            const divQ = document.createElement('div');
+            divQ.className = 'question-box';
+
+            // Cabecera con número
+            const header = document.createElement('div');
+            header.className = 'q-header';
+            header.innerHTML = `<span class="q-num">${idx+1}</span>
+                                <span class="q-text">${p.texto}</span>`;
+            divQ.appendChild(header);
+
+            // Opciones
+            const opcionesDiv = document.createElement('div');
+            opcionesDiv.className = 'opciones';
+
+            p.opciones.forEach((opt, optIndex) => {
+                const letra = String.fromCharCode(97 + optIndex);
+                const optDiv = document.createElement('div');
+                optDiv.className = 'opcion';
+                optDiv.id = `opc-${p.id}-${letra}`;
+
+                const label = document.createElement('label');
+                label.style.display = 'flex';
+                label.style.width = '100%';
+                label.style.alignItems = 'flex-start';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = p.id;
+                radio.value = letra;
+                radio.dataset.preguntaId = p.id;
+
+                const spanOpt = document.createElement('span');
+                spanOpt.className = 'option-text';
+                spanOpt.innerText = opt;
+
+                label.appendChild(radio);
+                label.appendChild(spanOpt);
+                optDiv.appendChild(label);
+                opcionesDiv.appendChild(optDiv);
+            });
+            divQ.appendChild(opcionesDiv);
+            contenedor.appendChild(divQ);
+        });
+    }
+
+    // Actualiza barra de progreso
+    function actualizarProgreso() {
+        let contestadas = Object.values(respuestasUsuario).filter(r => r !== null).length;
+        let porcent = (contestadas / totalPreg) * 100;
+        document.getElementById('respondidas').innerText = contestadas;
+        document.getElementById('porcentaje').innerText = Math.round(porcent) + '%';
+        document.getElementById('barraProgreso').style.width = porcent + '%';
+    }
+
+    // Escucha cambios en los radios
+    function escucharRadios() {
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                const pregId = e.target.dataset.preguntaId;
+                const valor = e.target.value;
+                respuestasUsuario[pregId] = valor;
+
+                document.querySelectorAll(`input[name="${pregId}"]`).forEach(input => {
+                    const padre = input.closest('.opcion');
+                    if (padre) padre.classList.remove('selected');
+                });
+                const opcionSel = e.target.closest('.opcion');
+                if (opcionSel) opcionSel.classList.add('selected');
+
+                actualizarProgreso();
+            }
+        });
+    }
+
+    // Corregir: calcula aciertos
+    function corregirExamen() {
+        let aciertos = 0, fallos = 0, nulas = 0;
+        preguntas.forEach(p => {
+            const userResp = respuestasUsuario[p.id];
+            if (!userResp) nulas++;
+            else if (userResp === p.correcta) aciertos++;
+            else fallos++;
+        });
+        return { aciertos, fallos, nulas };
+    }
+
+    // Muestra resultados y revisión detallada
+    function mostrarResultados() {
+        const res = corregirExamen();
+        document.getElementById('aciertosNum').innerText = res.aciertos;
+        document.getElementById('panelResultados').style.display = 'block';
+
+        let htmlRevision = '<h3 style="margin-bottom:16px;color:#0e4f43;">📋 REVISIÓN DETALLADA</h3>';
+        preguntas.forEach((p, idx) => {
+            const user = respuestasUsuario[p.id];
+            const esCorrecto = user === p.correcta;
+            let claseEstado = 'review-unanswered';
+            let textoEstado = '⏳ Sin responder';
+            if (user) {
+                if (esCorrecto) { claseEstado = 'review-correct'; textoEstado = '✅ Correcta'; }
+                else { claseEstado = 'review-incorrect'; textoEstado = '❌ Incorrecta'; }
+            }
+            const idxCorrecta = p.correcta.charCodeAt(0) - 97;
+            const textCorrecto = p.opciones[idxCorrecta] || '';
+
+            let textUsuario = 'No respondida';
+            if (user) {
+                const idxUser = user.charCodeAt(0) - 97;
+                textUsuario = p.opciones[idxUser] || user;
+            }
+
+            htmlRevision += `<div class="review-item ${claseEstado}">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem;">${idx+1}. ${p.texto}</strong>
+                    <span style="font-weight:700;">${textoEstado}</span>
+                </div>
+                <div style="margin-top:12px; padding-left:6px;">
+                    <div><span style="font-weight:600;">Tu respuesta:</span> ${textUsuario}</div>
+                    <div><span style="font-weight:600; color:#1e7e6c;">Correcta:</span> ${textCorrecto}</div>
+                </div>
+            </div>`;
+        });
+        document.getElementById('revisionHTML').innerHTML = htmlRevision;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reiniciar todo
+    function reiniciarExamen() {
+        inicializarRespuestas();
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            const optPadre = r.closest('.opcion');
+            if (optPadre) optPadre.classList.remove('selected');
+        });
+        document.getElementById('panelResultados').style.display = 'none';
+        actualizarProgreso();
+    }
+
+    // Modo revisión
+    function modoRevision() {
+        mostrarResultados();
+    }
+
+    // INICIALIZAR
+    function iniciarApp() {
+        renderPreguntas();
+        escucharRadios();
+        actualizarProgreso();
+
+        document.getElementById('btnCorregir').addEventListener('click', mostrarResultados);
+        document.getElementById('btnReiniciar').addEventListener('click', reiniciarExamen);
+        document.getElementById('btnRevisar').addEventListener('click', modoRevision);
+    }
+
+    window.addEventListener('DOMContentLoaded', iniciarApp);
+</script>
+</body>
+</html>
